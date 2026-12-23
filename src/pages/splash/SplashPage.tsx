@@ -1,4 +1,5 @@
-import { ChevronRight, Play, Volume2, VolumeX } from 'lucide-react';
+import { ChevronRight, Play, Volume2, VolumeX, X } from 'lucide-react';
+import { requestCloseSimulation } from '@/utils/embed';
 
 const BASE_URL = import.meta.env?.BASE_URL || '/';
 const logoPusbuk = `${BASE_URL}img/logo-jenama.webp?v2`;
@@ -41,7 +42,7 @@ export function SplashPage({ onStart, isSoundOn, onToggleSound, onPlayClick }: S
       </div>
 
       {/* Top-right Corner Buttons: Sound */}
-      <div id="splash-sound-container" className="absolute top-4 right-4 sm:top-6 sm:right-6 2xl:top-10 2xl:right-10 z-30">
+      <div id="splash-sound-container" className="absolute top-4 right-4 sm:top-6 sm:right-6 2xl:top-10 2xl:right-10 z-30 flex items-center gap-1.5 sm:gap-2.5">
         <button
           id="splash-sound-btn"
           onClick={handleToggle}
@@ -53,6 +54,19 @@ export function SplashPage({ onStart, isSoundOn, onToggleSound, onPlayClick }: S
           ) : (
             <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 md:w-5.5 md:h-5.5 2xl:w-10 2xl:h-10 group-hover:scale-110 transition-transform text-slate-500" />
           )}
+        </button>
+        <button
+          id="splash-close-btn"
+          type="button"
+          onClick={() => {
+            onPlayClick();
+            void requestCloseSimulation();
+          }}
+          className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 2xl:w-20 2xl:h-20 bg-white/20 backdrop-blur-lg border border-white/35 2xl:border-white/50 rounded-xl sm:rounded-2xl 2xl:rounded-3xl flex items-center justify-center text-slate-800 hover:bg-white/35 hover:border-white/50 hover:shadow-xl hover:shadow-amber-500/10 transition-all duration-300 active:scale-90 cursor-pointer group"
+          title="Tutup Simulasi"
+          aria-label="Tutup Simulasi"
+        >
+          <X className="w-4 h-4 sm:w-5 sm:h-5 md:w-5.5 md:h-5.5 2xl:w-10 2xl:h-10 group-hover:scale-110 transition-transform" />
         </button>
       </div>
 

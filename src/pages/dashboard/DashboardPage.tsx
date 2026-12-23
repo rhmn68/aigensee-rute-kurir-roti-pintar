@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ChevronRight, Volume2, VolumeX, Lock, AlertCircle } from 'lucide-react';
+import { ChevronRight, Volume2, VolumeX, Lock, AlertCircle, X } from 'lucide-react';
+import { requestCloseSimulation } from '@/utils/embed';
 import { levels } from '@/levels';
 import { ObjectivesModal } from '@/pages/dashboard/ObjectivesModal';
 import { VideoModal } from '@/pages/dashboard/VideoModal';
@@ -126,6 +127,19 @@ export function DashboardPage({ onSelectLevel, isSoundOn, onToggleSound, onPlayC
           ) : (
             <VolumeX className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 md:w-5.5 md:h-5.5 2xl:w-10 2xl:h-10 group-hover:scale-110 transition-transform text-slate-400" />
           )}
+        </button>
+        <button
+          id="dashboard-close-btn"
+          type="button"
+          onClick={() => {
+            onPlayClick();
+            void requestCloseSimulation();
+          }}
+          className="w-7 h-7 sm:w-9 sm:h-9 md:w-12 md:h-12 2xl:w-20 2xl:h-20 bg-white/50 backdrop-blur-md border border-slate-200/60 rounded-lg sm:rounded-2xl 2xl:rounded-3xl flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-white/90 hover:border-rose-200/60 hover:shadow-lg hover:shadow-amber-500/10 transition-all duration-300 active:scale-90 cursor-pointer group"
+          title="Tutup Simulasi"
+          aria-label="Tutup Simulasi"
+        >
+          <X className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 md:w-5.5 md:h-5.5 2xl:w-10 2xl:h-10 group-hover:scale-110 transition-transform" />
         </button>
       </div>
 
